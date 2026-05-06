@@ -24,6 +24,7 @@ L’objectif est de comprendre comment déployer et gérer des services de mani�
 * Kubernetes (k3s / k3d)
 * Vagrant
 * VirtualBox / VM
+* Argo CD
 
 ---
 
@@ -43,9 +44,9 @@ L’objectif est de comprendre comment déployer et gérer des services de mani�
 
 Le projet est divisé en plusieurs parties :
 
-* **Part 1** : Mise en place de l’environnement
-* **Part 2** : Déploiement de services
-* **Part 3** : Orchestration avec Kubernetes
+* **Part 1** : Mise en place de l’environnement - K3s et Vagrant
+* **Part 2** : Déploiement de services - K3s et trois applications simples
+* **Part 3** : Orchestration avec Kubernetes - K3d et Argo CD
 
 Chaque partie explore un aspect clé de l’infrastructure moderne.
 
@@ -59,6 +60,6 @@ Chaque partie explore un aspect clé de l’infrastructure moderne.
 
 ---
 
-## 👤 Auteur
+## 👤 Auteurs
 
 Projet réalisé en collaboration avec : [Kevin Isikayadir]()
