@@ -1,0 +1,35 @@
+Vagrant.configure("2") do |config|
+
+    config.vm.box = "debian/trixie64"  
+
+    config.vm.define "cgernerS" do |control|  
+        control.vm.hostname = "cgernerS"  
+        control.vm.network "private_network", ip: "192.168.56.110"
+        control.vm.network "forwarded_port", guest: 80, host: 80
+
+        control.vm.provider :libvirt do |libvirt|  
+            libvirt.memory = "2048"  
+            libvirt.cpus = "2"
+            libvirt.driver = "qemu"  
+        end  
+
+        control.vm.provision :shell, inline: <<-SHELL  
+            apt update  
+            apt install -y curl  
+            curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --write-kubeconfig-mode 644" sh -
+
+            until kubectl get nodes | grep -q "Ready"; do sleep 2; done
+
+            kubectl apply -f /vagrant/apps/app1/app1-deployment.yaml
+            kubectl apply -f /vagrant/apps/app1/app1-service.yaml
+
+            kubectl apply -f /vagrant/apps/app2/app2-deployment.yaml
+            kubectl apply -f /vagrant/apps/app2/app2-service.yaml
+
+            kubectl apply -f /vagrant/apps/app3/app3-deployment.yaml
+            kubectl apply -f /vagrant/apps/app3/app3-service.yaml
+            
+            kubectl apply -f /vagrant/ingress.yaml
+       SHELL
+    end
+end
