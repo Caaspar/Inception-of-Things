@@ -62,4 +62,4 @@ Chaque partie explore un aspect clé de l’infrastructure moderne.
 
 ## 👤 Auteurs
 
-Projet réalisé en collaboration avec : [Kevin Isikayadir]()
+Projet réalisé en collaboration avec : [Kevin Isikayadir](https://github.com/krida42)
